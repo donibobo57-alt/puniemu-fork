@@ -43,6 +43,7 @@ using Puniemu.Src.Server.GameServer.Requests.WebNoticeBannerPage.Logic;
 using Puniemu.Src.Server.GameServer.Requests.WebViewPage.Logic;
 
 
+using Puniemu.Src.Server.Admin;
 using Puniemu.Src.Utils.GeneralUtils;
 using Puniemu.Src.Server.GameServer.Requests.FriendRequestAccept.Logic;
 using Puniemu.Src.Server.GameServer.Requests.GetRanking.Logic;
@@ -82,6 +83,7 @@ class Program
         //Assign handlers
         AssignL5IDHandlers(app);
         AssignGameServerHandlers(app);
+        app.MapPost("/admin/setUserData", AdminHandler.HandleSetUserDataAsync);
         AssignDefault(app);
         app.Run();
     }
